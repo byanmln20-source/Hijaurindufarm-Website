@@ -1,0 +1,108 @@
+  :root {
+            --primary-color: #198754;
+            --bg-body: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            padding-bottom: 70px; 
+        }
+
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; } 
+        }
+
+        /* Navbar Custom */
+        .navbar {
+            background-color: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+        }
+
+        /* Gaya Katalog Produk */
+        .product-card {
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03) !important;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1) !important;
+            border-color: #d1e7dd;
+        }
+        .product-card img {
+            height: 180px;
+            object-fit: cover;
+            border-top-left-radius: 1.25rem;
+            border-top-right-radius: 1.25rem;
+        }
+        .badge-floating {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .btn-add-cart {
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-add-cart:active {
+            transform: scale(0.95);
+        }
+
+        /* Kategori Filter Menu */
+        .filter-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 0.5rem;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .filter-scroll::-webkit-scrollbar { display: none; }
+        
+        .filter-btn {
+            white-space: nowrap;
+            border-radius: 50rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        /* Mobile Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0.5rem 0;
+            z-index: 1040;
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+        }
+        .bottom-nav-item {
+            text-align: center;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .bottom-nav-item.active { color: var(--primary-color); }
+        .bottom-nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .filter-btn.btn-outline-secondary:hover {
+    background-color: #e8f5e9 !important; 
+    color: #198754 !important; 
+    border-color: #198754 !important;
+        }

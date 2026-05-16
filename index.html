@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>HRFarm - Pusat Daging Segar</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    
+  <nav class="navbar navbar-expand-lg py-2 sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+  <img src="https://i.ibb.co.com/zWqGxSsm/20260515-083840-0000.png" alt="HRFarm" height="45">
+  <span class="fw-bold text-success d-lg-none" style="font-size: 1.1rem; letter-spacing: 0.5px;">
+    Hijau Rindu Farm
+  </span>
+</a>
+
+      <button class="navbar-toggler border-0 shadow-none d-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-lg-4 mb-2 mb-lg-0 gap-lg-2 fw-medium">
+          <li class="nav-item"><a class="nav-link text-success fw-bold px-3" href="/">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link text-dark px-3" href="/Produk">Produk</a></li>
+          <li class="nav-item"><a class="nav-link text-dark px-3" href="/Tentang">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link text-dark px-3" href="/Kontak">Kontak</a></li>
+        </ul>
+
+        <form action="/Produk" method="GET" class="d-flex mx-lg-auto my-3 my-lg-0 w-100" style="max-width: 450px;">
+  <div class="input-group shadow-sm border-0 rounded-pill bg-light">
+    <input name="cari" class="form-control border-0 bg-transparent rounded-start-pill px-4" type="search" placeholder="Cari daging segar, susu..." aria-label="Search" required>
+    <button class="btn border-0 bg-transparent rounded-end-pill pe-4" type="submit">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search text-muted" viewBox="0 0 16 16">
+        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+      </svg>
+    </button>
+  </div>
+</form>
+
+        <div class="d-flex align-items-center ms-lg-auto">
+          <a data-bs-toggle="offcanvas" href="#keranjangOffcanvas" role="button" aria-controls="keranjangOffcanvas" class="btn position-relative rounded-circle p-2 border-0 shadow-sm bg-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#198754" class="bi bi-cart3" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+            </svg>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-3 mb-4">
+    <div id="bannerKuji" class="carousel slide kuji-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+      
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#bannerKuji" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#bannerKuji" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#bannerKuji" data-bs-slide-to="2"></button>
+      </div>
+      
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/img/szczesliwa-krowa-scaled-1.webp" alt="Promo Sapi Premium">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/img/174105-850740019_tiny.jpg" alt="Diskon Daging Segar">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/img/Thumbnail-Ethix-dan-BeKir-2.png" alt="Gratis Ongkir">
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#bannerKuji" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#bannerKuji" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="container mb-4">
+    <div class="category-scroll">
+      <a href="/Produk/index.html?kategori=sapi" class="category-item">
+        <div class="category-icon">🥩</div>
+        <div class="category-text">Daging Sapi</div>
+      </a>
+      <a href="/Produk/index.html?kategori=ayam" class="category-item">
+        <div class="category-icon">🍗</div>
+        <div class="category-text">Ayam Pilihan</div>
+      </a>
+      <a href="/Produk/index.html?kategori=kambing" class="category-item">
+        <div class="category-icon">🐐</div>
+        <div class="category-text">Kambing</div>
+      </a>
+      <a href="/Produk/index.html?kategori=susu" class="category-item">
+        <div class="category-icon">🥛</div>
+        <div class="category-text">Susu Murni</div>
+      </a>
+      <a href="/Produk/index.html?kategori=telur" class="category-item">
+        <div class="category-icon">🥚</div>
+        <div class="category-text">Telur Organik</div>
+      </a>
+      <a href="/Produk/index.html?kategori=all" class="category-item">
+        <div class="category-icon">🔥</div>
+        <div class="category-text">Promo</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="container mb-5">
+    <div class="marquee-wrapper py-2">
+      <div class="marquee-track">
+        <span class="marquee-item">🚀 Flash Sale Spesial Akhir Pekan!</span>
+        <span class="marquee-item text-muted">•</span>
+        <span class="marquee-item">🥩 Daging Sapi Premium Diskon 20%</span>
+        <span class="marquee-item text-muted">•</span>
+        <span class="marquee-item">🚚 Gratis Ongkir Khusus Wilayah Sukabumi</span>
+        <span class="marquee-item text-muted">•</span>
+        <span class="marquee-item">💯 100% Halal Certified</span>
+        <span class="marquee-item text-muted">•</span>
+        
+        <span class="marquee-item">🚀 Flash Sale Spesial Akhir Pekan!</span>
+        <span class="marquee-item text-muted">•</span>
+        <span class="marquee-item">🥩 Daging Sapi Premium Diskon 20%</span>
+        <span class="marquee-item text-muted">•</span>
+        <span class="marquee-item">🚚 Gratis Ongkir Khusus Wilayah Sukabumi</span>
+        <span class="marquee-item text-muted">•</span>
+        <span class="marquee-item">💯 100% Halal Certified</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5" id="produk">
+    <div class="d-flex justify-content-between align-items-end mb-4 px-2">
+      <div>
+        <h3 class="fw-bold mb-1">Rekomendasi Terbaik</h3>
+        <p class="text-muted small mb-0">Pilihan hasil peternakan terlaris minggu ini</p>
+      </div>
+      <a href="/Produk" class="fw-bold text-success text-decoration-none d-none d-md-inline-block">Lihat Semua ➔</a>
+    </div>
+
+    <div class="row g-3 g-md-4">
+      
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 product-card position-relative">
+          <img src="/assets/img/Daging sapi Lokal.jpg" alt="Daging Sapi Lokal">
+          <div class="card-body d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-1 text-truncate">Daging Sapi Lokal</h6>
+            <p class="text-muted small mb-2" style="font-size: 0.75rem;">Potongan rendang segar</p>
+            <div class="mt-auto pt-2 border-top">
+              <h6 class="fw-bold text-success mb-2">Rp 120.000</h6>
+              <button class="btn btn-success btn-sm w-100 rounded-pill btn-add-cart" 
+                      onclick="tambahKeKeranjang('Daging Sapi Lokal', 120000, '/assets/img/Daging sapi Lokal.jpg')">
+                + Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 product-card position-relative">
+          <span class="badge bg-danger badge-floating rounded-pill px-2 py-1" style="font-size: 0.7rem;">TERLARIS</span>
+          <img src="/assets/img/Daging sapi wagyu.webp" alt="Daging Sapi Wagyu">
+          <div class="card-body d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-1 text-truncate">Daging Sapi Wagyu</h6>
+            <p class="text-muted small mb-2" style="font-size: 0.75rem;">Marbling sempurna, super empuk</p>
+            <div class="mt-auto pt-2 border-top">
+              <h6 class="fw-bold text-success mb-2">Rp 250.000</h6>
+              <button class="btn btn-success btn-sm w-100 rounded-pill btn-add-cart"
+                      onclick="tambahKeKeranjang('Daging Sapi Wagyu', 250000, '/assets/img/Daging sapi wagyu.webp')">
+                + Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 product-card position-relative">
+          <img src="/assets/img/Susu Sapi Murni.jpg" alt="Susu Sapi Murni">
+          <div class="card-body d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-1 text-truncate">Susu Sapi Murni 1L</h6>
+            <p class="text-muted small mb-2" style="font-size: 0.75rem;">Pemerahan pagi, kaya nutrisi</p>
+            <div class="mt-auto pt-2 border-top">
+              <h6 class="fw-bold text-success mb-2">Rp 15.000</h6>
+              <button class="btn btn-success btn-sm w-100 rounded-pill btn-add-cart"
+                      onclick="tambahKeKeranjang('Susu Sapi Murni 1L', 15000, '/assets/img/Susu Sapi Murni.jpg')">
+                + Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 product-card position-relative">
+          <span class="badge bg-warning text-dark badge-floating rounded-pill px-2 py-1" style="font-size: 0.7rem;">BARU</span>
+          <img src="assets/img/domba karkas.jpg" alt="Daging Domba Karkas">
+          <div class="card-body d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-1 text-truncate">Daging Domba Karkas</h6>
+            <p class="text-muted small mb-2" style="font-size: 0.75rem;">Cocok untuk sate & gulai</p>
+            <div class="mt-auto pt-2 border-top">
+              <h6 class="fw-bold text-success mb-2">Rp 110.000</h6>
+              <button class="btn btn-success btn-sm w-100 rounded-pill btn-add-cart"
+                      onclick="tambahKeKeranjang('Daging Domba Karkas', 110000, 'assets/img/domba karkas.jpg')">
+                + Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="container mb-5">
+    <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 1.5rem; background-color: #ffffff;">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-5 d-none d-md-block" style="height: 350px;">
+          <img src="/assets/img/sapi.jpeg" alt="Peternakan HRFarm" class="w-100 h-100 object-fit-cover" style="border-top-left-radius: 1.5rem; border-bottom-left-radius: 1.5rem;">
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4 p-lg-5">
+            <span class="badge mb-3 px-3 py-2 rounded-pill fw-semibold" style="background-color: #e8f5e9; color: #198754;">Kenali HRFarm</span>
+            <h3 class="fw-bold mb-3">Dari Peternakan Terbaik, Langsung ke Dapur Anda.</h3>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+              HRFarm hadir sebagai solusi terpadu penyediaan daging segar, unggas, susu murni, dan olahan hasil ternak. Kami bermitra langsung dengan peternak tersertifikasi demi menjamin kehalalan dan kebersihan produk kami.
+            </p>
+            <a href="/Tentang" class="btn btn-outline-success rounded-pill px-4 fw-bold">Selengkapnya Tentang Kami ➔</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="text-center mt-4 d-md-none">
+      <a href="/Produk" class="btn btn-outline-success rounded-pill px-5 py-2 w-100 fw-bold">Jelajahi Semua Produk</a>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end border-0 shadow" tabindex="-1" id="keranjangOffcanvas" aria-labelledby="keranjangLabel">
+    <div class="offcanvas-header border-bottom bg-light">
+      <h5 class="offcanvas-title fw-bold" id="keranjangLabel">🛒 Keranjang Saya</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="isiKeranjang">
+      </div>
+    <div class="offcanvas-footer p-3 border-top bg-white shadow-sm">
+      <div class="d-flex justify-content-between mb-2 fw-bold fs-5">
+        <span>Total:</span>
+        <span id="totalHarga" class="text-success">Rp 0</span>
+      </div>
+      
+      <div id="peringatanCheckout" class="text-danger small fw-bold mb-2 text-center" style="display: none;"></div>
+      
+      <button onclick="prosesCheckout()" class="btn btn-success btn-lg w-100 rounded-pill fw-bold shadow-sm">Proses Pesanan</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav d-md-none">
+    <a href="/" class="bottom-nav-item active">
+      <span class="bottom-nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-house-door-fill" viewBox="0 0 16 16"><path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5z"/></svg>
+      </span>
+      Beranda
+    </a>
+    
+    <a href="/Produk" class="bottom-nav-item">
+      <span class="bottom-nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-grid-fill" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg>
+      </span>
+      Produk
+    </a>
+    
+    <a data-bs-toggle="offcanvas" href="#keranjangOffcanvas" class="bottom-nav-item position-relative">
+      <span class="bottom-nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+      </span>
+      Keranjang
+      <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill border border-white" style="font-size: 0.6rem; margin-left: -5px;">0</span>
+    </a>
+    
+    <a href="/Tentang" class="bottom-nav-item">
+      <span class="bottom-nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+      </span>
+      Tentang
+    </a>
+     <a href="/Kontak" class="bottom-nav-item">
+      <span class="bottom-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm5.936-.571L16 11.801V4.697l-3.303 2.022Z"/></svg></span>
+      Kontak
+    </a>
+  </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+  
+  <footer style="background-color: #11291c; color: #ffffff;" class="pt-5 pb-4 mt-5">
+
+    <div class="container">
+      <div class="row g-4">
+        
+        <div class="col-10 col-md-4">
+          <img src="https://i.ibb.co.com/zWqGxSsm/20260515-083840-0000.png" alt="HRFarm" height="45" class="mb-3" style="filter: brightness(0) invert(1);">
+          <p class="small text-white-50" style="line-height: 1.8;">
+            HRFarm adalah pusat penyediaan daging sapi segar, karkas kambing/domba, ayam pilihan, susu murni, dan telur organik berkualitas tinggi langsung dari hasil kemitraan peternak lokal terpercaya.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-4 ps-md-5">
+          <h6 class="fw-bold text-uppercase mb-3" style="letter-spacing: 1px; color: #a3cfbb;">Hubungi Kami</h6>
+          <ul class="list-unstyled small text-white-50">
+            <li class="mb-2">📍 Sukabumi, Jawa Barat, Indonesia</li>
+            <li class="mb-3">✉️ Hijaurindufarm@outlook.co.id</li>
+          </ul>
+          
+          <div class="d-flex gap-2 mt-3">
+            <a href="https://wa.me/628872582520" target="_blank" class="btn p-0 d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 40px; height: 40px; background-color: #25D366; color: white;" title="WhatsApp Kami">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79 1.04h.004c4.368 0 7.926-3.558 7.93-7.93A7.897 7.897 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c1.11-4.285 5.517-6.933 9.803-5.824 4.285 1.11 6.932 5.517 5.823 9.803a6.574 6.574 0 0 1-3.355 3.356c-.52.213-1.077.322-1.638.321z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com/yanzmln" target="_blank" class="btn p-0 d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 40px; height: 40px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white;" title="Instagram Kami">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.174.01 2.446.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.446-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0H8zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.843-.038 1.096-.047 3.232-.047zM8 3.89a4.11 4.11 0 1 0 0 8.22 4.11 4.11 0 0 0 0-8.22zm0 1.442a2.668 2.668 0 1 1 0 5.336 2.668 2.668 0 0 1 0-5.336zm4.114-1.054a1.002 1.002 0 1 0 0 2.004 1.002 1.002 0 0 0 0-2.004z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <h6 class="fw-bold text-uppercase mb-3" style="letter-spacing: 1px; color: #a3cfbb;">Lapak Online</h6>
+          <p class="small text-white-50 mb-3">Kami juga tersedia di e-commerce favorit Anda:</p>
+          
+          <div class="d-flex flex-column gap-2" style="max-width: 180px;">
+            <a href="https://shopee.co.id/Hijaurindu_id" target="_blank" class="btn btn-sm d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-white text-decoration-none shadow-sm fw-medium" style="background-color: #EE4D2D; font-size: 0.85rem;">
+              <span style="font-size: 1.1rem;">🛍️</span> Shopee Mall
+            </a>
+            <a href="https://tokopedia.com/Hijaurindu_id" target="_blank" class="btn btn-sm d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-white text-decoration-none shadow-sm fw-medium" style="background-color: #42B549; font-size: 0.85rem;">
+              <span style="font-size: 1.1rem;">🦉</span> Tokopedia
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="mt-4 mb-3" style="border-color: rgba(255,255,255,0.1);">
+
+      <div class="row align-items-center">
+        <div class="col-12 text-center text-md-start col-md-6 mb-2 mb-md-0">
+          <p class="small text-white-50 mb-0">
+            &copy; 2026 <span class="fw-semibold text-white">HRFarm Sukabumi</span>. Hak Cipta Dilindungi.
+          </p>
+        </div>
+        <div class="col-12 text-center text-md-end col-md-6">
+          <p class="small text-white-50 mb-0" style="font-size: 0.75rem;">
+            Disusun dengan 💚 untuk Protein Segar Indonesia
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

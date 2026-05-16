@@ -1,0 +1,235 @@
+:root {
+            --primary-color: #198754;
+            --bg-body: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            /* Memberikan ruang di bawah khusus mobile agar tidak tertutup bottom nav */
+            padding-bottom: 70px; 
+        }
+
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; } /* Reset padding untuk layar besar */
+        }
+
+        /* Navbar Custom */
+        .navbar {
+            background-color: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+        }
+
+        /* Gaya Banner E-Commerce Modern */
+        .kuji-carousel {
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative; /* Penting untuk posisi tombol */
+        }
+        .kuji-carousel .carousel-item img {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 21 / 8; 
+        }
+        @media (max-width: 768px) {
+            .kuji-carousel .carousel-item img {
+                aspect-ratio: 16 / 7; /* Lebih proporsional di HP */
+            }
+        }
+
+        .kuji-carousel .carousel-indicators {
+            margin-bottom: 1rem;
+            z-index: 5; /* Di bawah tombol nav */
+        }
+        .kuji-carousel .carousel-indicators [data-bs-target] {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            margin: 0 4px;
+            border: none;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+        .kuji-carousel .carousel-indicators .active {
+            opacity: 1;
+            width: 24px; 
+            border-radius: 10px;
+            background-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        /* PERBAIKAN: Gaya Tombol Navigasi Manual Banner */
+        .kuji-carousel .carousel-control-prev,
+        .kuji-carousel .carousel-control-next {
+            width: 5%; /* Lebar area tombol */
+            opacity: 0; /* Tersembunyi saat normal */
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+        
+        /* Tampilkan tombol saat banner di-hover mouse (di PC) */
+        .kuji-carousel:hover .carousel-control-prev,
+        .kuji-carousel:hover .carousel-control-next {
+            opacity: 0.8;
+        }
+
+        /* Gaya Ikon Tombol (Bulat & Transparan) */
+        .kuji-carousel .carousel-control-prev-icon,
+        .kuji-carousel .carousel-control-next-icon {
+            background-color: rgba(0,0,0,0.4);
+            border-radius: 50%;
+            background-size: 50%; /* Ukuran panah didalamnya */
+            padding: 20px;
+        }
+
+        /* Gaya Kategori Ala App (Bulat) */
+        .category-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding-bottom: 10px;
+            scrollbar-width: none; /* Firefox */
+            
+            /* PERBAIKAN: Membuat konten berada di TENGAH */
+            justify-content: center; 
+            -webkit-box-pack: center;
+        }
+
+        /* Agar di mobile tetap bisa di scroll kiri-kanan, reset centering jika konten luber */
+        @media (max-width: 576px) {
+            .category-scroll {
+                justify-content: flex-start; /* Kembali ke kiri di HP jika sempit */
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        .category-item {
+            min-width: 80px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s;
+        }
+        .category-item:hover {
+            transform: translateY(-3px);
+        }
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            border: 1px solid #eef0f2;
+        }
+        .category-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Gaya Teks Berjalan (Marquee) */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            border-radius: 50rem; 
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border: 1px solid #eef0f2;
+        }
+        .marquee-track {
+            display: inline-block;
+            animation: scrollText 20s linear infinite; 
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* Gaya Katalog Produk */
+        .product-card {
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03) !important;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1) !important;
+            border-color: #d1e7dd;
+        }
+        .product-card img {
+            height: 180px;
+            object-fit: cover;
+            border-top-left-radius: 1.25rem;
+            border-top-right-radius: 1.25rem;
+        }
+        .badge-floating {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .btn-add-cart {
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-add-cart:active {
+            transform: scale(0.95);
+        }
+
+        /* Mobile Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0.5rem 0;
+            z-index: 1040;
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+        }
+        .bottom-nav-item {
+            text-align: center;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .bottom-nav-item.active {
+            color: var(--primary-color);
+        }
+        .bottom-nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+            display: block;
+        }
